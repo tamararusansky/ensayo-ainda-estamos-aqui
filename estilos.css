@@ -1,0 +1,111 @@
+@font-face {
+  font-family: Amatic;
+  src: url("fuentes/AmaticSC-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+@font-face {
+  font-family: Alegreya;
+  src: url("fuentes/Alegreya-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fuentes/SourceSerif4-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+html[data-texto="alegreya"] { --fuente-narrativa: Alegreya; }
+html[data-texto="source-serif"] { --fuente-narrativa: "Source Serif 4"; }
+html[data-texto] :is(.contexto p, .autora p:not(.rotulo)) {
+  font: 400 1.125rem/1.55 var(--fuente-narrativa), Georgia, serif;
+}
+body { margin: 0; color: #f1e3c8; background: #A01717; font-family: Helvetica, Arial, sans-serif; }
+.barra-superior {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  padding: clamp(.5rem, 1.5vw, .9rem) clamp(.9rem, 4vw, 4rem);
+  background: #A01717; color: #f1e3c8;
+}
+.menu-ensayo {
+  display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap;
+  column-gap: clamp(.9rem, 2.5vw, 2.5rem); padding: 0;
+  font: 400 1rem/1.25 var(--fuente-narrativa, Alegreya), Georgia, serif;
+}
+.menu-ensayo a { padding: .35rem 0; color: inherit; text-decoration: none; white-space: nowrap; }
+.menu-ensayo a:hover, .menu-ensayo a:focus-visible { text-decoration: underline; text-underline-offset: .2em; }
+.portada { position: relative; background: #A01717; }
+.portada img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; }
+img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: contain; }
+@media screen and (hover: hover) and (pointer: fine) {
+  :is(.trio, .grupo:has(> img + img)) > img { filter: brightness(var(--brillo-inicial, .78)); }
+  :is(.trio, .grupo:has(> img + img)) > img:hover { filter: brightness(var(--brillo-hover, 1)); }
+  :is(.trio, .grupo:has(> img + img)):has(> img:hover) > img:not(:hover) { filter: brightness(var(--brillo-hermanas, .62)); }
+}
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.trio, .grupo:has(> img + img)) > img { transition: filter .6s ease; }
+  .mirada img { transition: transform 3.5s ease-in-out; transform-origin: var(--foco); }
+  .mirada:hover img { transform: scale(var(--zoom)); }
+}
+.mirada { overflow: hidden; }
+#bolsonaro-nunca-mais { --foco: 55% 43%; --zoom: 1.32; }
+#artista { --foco: 58% 35%; --zoom: 1.22; }
+#gradas { --foco: 51% 65%; --zoom: 1.32; }
+h1 { margin: 0; font: 700 clamp(2rem, 4.2vw, 3.4rem)/.95 Amatic, sans-serif; white-space: nowrap; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  header h1 { animation: aparecer 1s ease-out .35s backwards; }
+}
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+.datos-portada { position: absolute; left: 5%; bottom: 5%; width: min(90%, 30rem); text-shadow: 0 1px 4px #2119; }
+.datos-portada p { margin: 0 0 .55rem; font-size: .94rem; line-height: 1.2; }
+html[data-texto] .datos-portada p { font-family: var(--fuente-narrativa), Georgia, serif; }
+.contexto {
+  padding: clamp(2rem, 5.6vw, 5rem) max(1.4rem, calc((100% - 50.2rem) / 2)) clamp(2rem, 3.5vw, 3rem);
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.42;
+}
+.contexto p { margin: 0; }
+.contexto > p { line-height: 1.64; }
+.contexto p + p { margin-top: 1.4em; }
+.autora { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 52rem); align-items: start; justify-content: start; gap: clamp(1.5rem, 5vw, 5rem); border-top: 1px solid #f1e3c866; margin-top: clamp(2rem, 6vw, 5rem); padding: clamp(2rem, 6vw, 5rem) 3%; line-height: 1.55; }
+.relato-autora { columns: 18rem 2; column-fill: balance; column-gap: clamp(1.5rem, 3vw, 3rem); }
+.relato-autora p { orphans: 3; widows: 3; margin: 0 0 1em; }
+.relato-autora p:last-child { margin-bottom: 0; }
+.autora .rotulo { margin: 0; font-family: var(--fuente-narrativa, Alegreya), Georgia, serif; font-size: .85rem; }
+.autora h2 { margin: .1em 0 .35em; font: 700 clamp(2.5rem, 5vw, 4rem)/1.1 Amatic, sans-serif; }
+.credito-final { grid-column: 1 / -1; margin: 0; }
+@media (min-width: 651px) {
+  .autora { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); }
+  .autora > div { max-width: 52rem; }
+}
+.credito-final small { display: block; font: 400 .875rem/1.5 var(--fuente-narrativa, Alegreya), Georgia, serif; }
+#musica { cursor: pointer; background: none; border: 0; color: inherit; font: inherit; text-shadow: inherit; text-align: left; padding: .2rem 0; }
+#musica::before { content: "▸ "; }
+#musica { font-family: var(--fuente-narrativa), Georgia, serif; font-size: 1.125rem; }
+#canciones { border: 0; padding: 0; margin: 0; font: 1.125rem/1.55 var(--fuente-narrativa), Georgia, serif; }
+#canciones label { display: block; width: fit-content; padding-block: .18rem; cursor: pointer; }
+#canciones legend { font-size: .9rem; }
+#musica[aria-expanded="true"]::before { content: "▾ "; }
+.entrada-musical { width: min(88%, 50.2rem); margin: 0 auto 1rem; }
+.musica { padding-top: 1rem; }
+.musica iframe { display: block; width: 100%; max-width: 30rem; height: 152px; border: 0; margin: .8rem 0; }
+.musica a { color: inherit; }
+.musica .video-musical { aspect-ratio: 16/9; height: auto; min-height: 200px; }
+.serie { --separacion: clamp(4px, .8vw, 12px); padding-bottom: var(--separacion); }
+.serie, .interiores, .continuacion { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--separacion); }
+.grupo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; align-items: center; }
+.trio { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2px; align-items: start; }
+@media (max-width: 650px) {
+  .autora { grid-template-columns: 1fr; padding-inline: 5%; }
+  .relato-autora { columns: 1; }
+  .autora img { max-width: 13rem; }
+  .datos-portada { font-size: .85rem; }
+  .datos-portada p { font-size: .8rem; }
+  .barra-superior { flex-direction: column; align-items: center; gap: .15rem; padding: .55rem 5% .35rem; }
+  .menu-ensayo { justify-content: center; column-gap: clamp(.8rem, 4vw, 1.4rem); font-size: .94rem; }
+  .menu-ensayo a { padding: .25rem 0; }
+  .contexto { grid-template-columns: 1fr; gap: 1em; padding: 2.25rem 6%; line-height: 1.55; }
+  .contexto > p { line-height: inherit; }
+  .grupo { grid-auto-flow: row; row-gap: var(--separacion); }
+  .trio { grid-template-columns: 1fr; row-gap: var(--separacion); }
+}

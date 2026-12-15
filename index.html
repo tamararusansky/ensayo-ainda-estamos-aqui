@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="es-419" data-texto="alegreya">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ainda estamos aqui</title>
+  <link rel="preload" href="fuentes/AmaticSC-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="estilos.css?v=2">
+  <script>
+    const tipografia = new URLSearchParams(location.search).get("texto");
+    if (["alegreya", "source-serif"].includes(tipografia)) document.documentElement.dataset.texto = tipografia;
+  </script>
+</head>
+<body>
+  <header class="barra-superior">
+    <h1 lang="pt-BR">Ainda estamos aqui</h1>
+    <nav class="menu-ensayo" aria-label="Secciones del ensayo">
+      <a href="#introduccion">Contexto</a>
+      <a href="#ensayo">Ensayo fotográfico</a>
+      <a href="#autora">Nota de autora</a>
+    </nav>
+  </header>
+  <main>
+    <header class="portada">
+      <img src="imagenes/portada-foto7-1920.jpg" srcset="imagenes/portada-foto7-900.jpg 900w, imagenes/portada-foto7-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" alt="Entre hombros y perfiles desenfocados, una mujer de cabello gris mira a la cámara. Detrás de ella, alguien levanta un celular rojo.">
+      <div class="datos-portada">
+        <p>Río de Janeiro, Brasil<br>setiembre y octubre de 2026</p>
+      </div>
+    </header>
+    <section class="contexto" id="introduccion" aria-label="Contexto">
+      <p>El resultado del primer turno de las elecciones presidenciales brasileñas de 2026 dejó a Lula detrás de Flávio Bolsonaro y confirmó el avance de la derecha en el Congreso. Para quienes querían impedir el regreso del bolsonarismo al Poder Ejecutivo, fue un baño de agua fría que dio paso a tres semanas de una intensidad poco habitual. La política parecía ocuparlo todo, desde las conversaciones cotidianas hasta los grupos de WhatsApp y las redes sociales, en una suerte de "psicosis política", un estado de excepción electoral marcado por la incertidumbre, la hiperconexión digital y la sensación permanente de que había que hacer algo. Estudiantes, trabajadores, movimientos sociales, colectivos culturales y personas de distintas trayectorias encontraron maneras de involucrarse en una campaña cuyo desenlace seguía siendo profundamente incierto.</p>
+      <div>
+        <p>En las calles de Río de Janeiro, esa movilización reunió expresiones políticas y culturales muy diversas. Cantábamos, bailábamos, hacíamos bromas y gritábamos consignas con una energía casi eufórica, aunque el miedo a perder la elección seguía ahí. Había algo deliberado en esa demostración de alegría y fuerza colectiva, que también nos ayudaba a sobrellevar la incertidumbre. Lo que ocurría en las calles circulaba después en fotografías y videos, mientras las redes alimentaban nuevas convocatorias. Participar era también una manera de reconocerse en los demás y experimentar la fuerza de actuar colectivamente.</p>
+        <p>Estas fotografías fueron tomadas durante cuatro manifestaciones callejeras entre septiembre y octubre, cuando todavía no se sabía cómo terminaría la elección. Registran algunas de las formas que tomó ese esfuerzo compartido por cambiar el rumbo del país, en un cortocircuito entre el miedo y la esperanza.</p>
+      </div>
+    </section>
+    <section class="serie" id="ensayo" aria-label="Ensayo fotográfico">
+      <div class="entrada-musical">
+        <button type="button" id="musica" aria-expanded="false" aria-controls="panel-musica">Elige una canción para el recorrido</button>
+        <div class="musica" id="panel-musica" hidden>
+          <fieldset id="canciones"><legend>Canciones para el recorrido</legend></fieldset>
+          <div id="reproductor"></div>
+          <a hidden target="_blank" rel="noopener">Abrir en Spotify</a>
+        </div>
+      </div>
+      <img id="banderas" src="imagenes/aea-035-1920.jpg" srcset="imagenes/aea-035-900.jpg 900w, imagenes/aea-035-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="Banderas rojas y blancas se cruzan sobre la multitud.">
+      <div class="interiores">
+        <img id="brasil" src="imagenes/foto5-vineta-suave.jpg" width="1920" height="1280" loading="lazy" alt="Varias personas sostienen una gran tela verde y amarilla con flores y la frase «O Brasil é dos brasileiros».">
+        <img src="imagenes/aea-027-1920.jpg" loading="lazy" alt="Una persona en zancos pasa por encima de otra agachada sobre una patineta.">
+      </div>
+      <div class="trio" id="triptico">
+        <img src="imagenes/aea-016-1920.jpg" loading="lazy" alt="Una persona levanta un cartel que dice «Lésbicas votam 13».">
+        <img src="imagenes/aea-033-1920.jpg" srcset="imagenes/aea-033-900.jpg 600w, imagenes/aea-033-1920.jpg 1280w" sizes="(max-width: 650px) 100vw, 33vw" width="1280" height="1920" loading="lazy" alt="Una persona alza una bandera que dice «Rio é 13». En la baranda, un cartel circular rojo dice «Carna Lula 13».">
+        <img src="imagenes/aea-006-1920.jpg" loading="lazy" alt="Un niño sostiene una baqueta sobre un tambor; una mano adulta toca la suya.">
+      </div>
+      <img id="uniformes" class="cierre" src="imagenes/foto23-sombras.jpg" width="1920" height="1280" loading="lazy" alt="Cuatro personas de uniforme naranja posan frente a una puerta de madera.">
+      <div class="continuacion">
+        <div class="grupo">
+          <img src="imagenes/aea-037-1920.jpg" srcset="imagenes/aea-037-900.jpg 900w, imagenes/aea-037-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="Entre dos muros blancos, varias personas están sentadas o de pie en una cornisa. Una bandera roja con una estrella blanca se despliega sobre el grupo.">
+        </div>
+        <div class="grupo">
+          <img src="imagenes/aea-011-1920.jpg" srcset="imagenes/aea-011-900.jpg 900w, imagenes/aea-011-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 50vw" width="1920" height="1280" loading="lazy" alt="Una mujer vestida de rojo sonríe con ambos brazos en alto. Una bandera brasileña se pliega a un lado de su cuerpo y una tela roja cae por el otro.">
+          <img src="imagenes/aea-012-1920.jpg" srcset="imagenes/aea-012-900.jpg 900w, imagenes/aea-012-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 50vw" width="1920" height="1280" loading="lazy" alt="De perfil, un hombre con flores de colores en el cabello toca el trombón. La vara de metal se extiende hacia el borde derecho.">
+        </div>
+        <div class="grupo mirada" id="bolsonaro-nunca-mais">
+           <img src="imagenes/aea-017-1920.jpg" srcset="imagenes/aea-017-900.jpg 900w, imagenes/aea-017-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="De espaldas, una persona alza sobre la multitud un cartel rojo con letras amarillas que dice &quot;Eu não esqueci. Bolsonaro nunca mais&quot;.">
+        </div>
+        <div class="grupo">
+          <img src="imagenes/aea-001-1920.jpg" srcset="imagenes/aea-001-900.jpg 900w, imagenes/aea-001-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="En lo alto de un muro blanco, varias personas sostienen las banderas de Brasil y del arcoíris. A la izquierda, una levanta la mano en forma de L.">
+        </div>
+        <div class="grupo">
+          <img src="imagenes/aea-002-1920.jpg" srcset="imagenes/aea-002-900.jpg 900w, imagenes/aea-002-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="Dos manos alzan un cartón frente a los Arcos da Lapa. Dice &quot;Sem anistia pra quem atentou contra a democracia&quot;. Al fondo hay personas sobre los arcos.">
+        </div>
+        <div class="grupo">
+          <img src="imagenes/foto26-beso-lula-1920.jpg" srcset="imagenes/foto26-beso-lula-900.jpg 900w, imagenes/foto26-beso-lula-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="Una mujer apoya la mano en el pecho de una figura de cartón de Lula y acerca los labios a su mejilla.">
+        </div>
+        <div class="grupo">
+          <img src="imagenes/aea-022-1920.jpg" srcset="imagenes/aea-022-900.jpg 900w, imagenes/aea-022-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="Una mujer con trenzas inclina el torso y abre la boca delante de una gran tela verde y amarilla. Lleva un adhesivo con el número 13 en el pecho.">
+        </div>
+        <div class="grupo" id="nueve-dedos">
+          <img src="imagenes/nueve-dedos-1920.jpg" srcset="imagenes/nueve-dedos-900.jpg 900w, imagenes/nueve-dedos-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="Dos mujeres con sombreros rojos miran a la cámara. Una sostiene un cartel que dice «#SOMOS TODOS 9 DEDOS» y la otra levanta ambas manos.">
+        </div>
+        <div class="grupo">
+          <img src="imagenes/aea-004-1920.jpg" srcset="imagenes/aea-004-900.jpg 900w, imagenes/aea-004-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="Una mujer con gorra roja de &quot;Lula 2022&quot; sonríe y acerca a la cámara el pulgar y el índice abiertos en forma de L.">
+        </div>
+        <div class="grupo" id="diptico-l">
+          <img src="imagenes/foto21-rostros-1920.jpg" srcset="imagenes/foto21-rostros-900.jpg 900w, imagenes/foto21-rostros-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 50vw" width="1920" height="1280" loading="lazy" alt="Bajo una bandera roja, una chica hace una L hacia la cámara. A su lado, la otra mira de frente y sostiene el asta.">
+          <img src="imagenes/aea-025-1920.jpg" srcset="imagenes/aea-025-900.jpg 900w, imagenes/aea-025-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 50vw" width="1920" height="1280" loading="lazy" alt="Un hombre sostiene en brazos a un niño. Ambos visten de amarillo, miran a la cámara y forman una L con la mano.">
+        </div>
+        <div class="grupo mirada" id="artista">
+           <img src="imagenes/aea-024-1920.jpg" srcset="imagenes/aea-024-900.jpg 900w, imagenes/aea-024-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="Una persona mira por encima de un cartel que le cubre media cara. Entre dos estrellas rojas se lee &quot;Artista não fode com fascista&quot;.">
+        </div>
+        <div class="grupo">
+          <img src="imagenes/aea-036-1920.jpg" srcset="imagenes/aea-036-900.jpg 900w, imagenes/aea-036-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="Una persona con el rostro parcialmente cubierto levanta una bengala y forma una L con la otra mano. A su lado, una mujer extiende el brazo.">
+        </div>
+        <div class="grupo mirada" id="gradas">
+           <img src="imagenes/aea-019-1920.jpg" srcset="imagenes/aea-019-900.jpg 900w, imagenes/aea-019-1920.jpg 1920w" sizes="(max-width: 650px) 100vw, 100vw" width="1920" height="1280" loading="lazy" alt="En unas gradas, hay personas sentadas y de pie entre banderas. Algunas conversan, otras miran en distintas direcciones y una levanta un teléfono.">
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="autora" id="autora" aria-labelledby="nombre-autora">
+    <img src="imagenes/tamara.jpg?v=2" width="720" height="960" loading="lazy" alt="Retrato de Tamara Rusansky">
+    <div>
+      <p class="rotulo">Nota de autora</p>
+      <h2 id="nombre-autora">Tamara Rusansky</h2>
+      <div class="relato-autora">
+      <p>No llegué a estas manifestaciones como una observadora externa. Yo también estaba involucrada en la campaña y sentía la urgencia de hacer algo. Tengo, además, una relación cercana con el carnaval callejero de Río de Janeiro, que seguramente influyó en los actos a los que decidí asistir y en las escenas que llamaron mi atención. De hecho, a la primera manifestación estuve a punto de llevar un xequerê (instrumento de percusión) para tocar con otras personas, pero finalmente opté por llevar mi cámara. La fotografía era un interés reciente para mí y, durante aquellas semanas, se convirtió también en una forma de participar en la campaña.</p>
+      <p>Muchas de las personas retratadas miran directamente a la cámara, sonríen o hacen una L con la mano. Esas fotografías surgieron de pequeños encuentros, de intercambios de miradas y gestos de complicidad con personas que, en su mayoría, no conocía. No buscaba observar lo que sucedía desde afuera, sino fotografiar desde el lugar que yo misma ocupaba en aquellas calles.</p>
+      <p>Después de cada manifestación volvía a casa, editaba las fotografías y las publicaba en Instagram en colaboración con perfiles que también participaban de la movilización. Compartir las imágenes era una continuación de lo que había vivido en la calle y un intento de contribuir con la campaña.</p>
+      <p>Al reunir algunas de mis fotos en este ensayo, quiero preservar la memoria de aquella experiencia colectiva. La remontada de Lula fue resultado de muchos esfuerzos que confluyeron durante aquellas semanas, y la movilización callejera fue una de las claves de esa victoria electoral épica.</p>
+      </div>
+    </div>
+    <p class="credito-final"><small>Este ensayo fotográfico fue realizado como trabajo final del Diplomado en Inteligencia Artificial y Prácticas Creativas de Revista Anfibia y la Universidad Nacional de San Martín (UNSAM), 2026. El proceso de curaduría fotográfica, redacción de textos y desarrollo de la página web contó con la asistencia de herramientas de inteligencia artificial. Las decisiones editoriales y creativas fueron tomadas por la autora.</small></p>
+  </footer>
+  <script>
+    const musica = document.getElementById("musica");
+    const panel = document.getElementById("panel-musica");
+    const opcion = new URLSearchParams(location.search).get("musica");
+    const pistas = new Map([
+      ["vermelho", ["Vermelho", "Fafá de Belém", "55yau9dFnUBNyFX6OPbwnb"]],
+      ["iza", ["Fé", "IZA", "647I6AeX6QTUWrW3mQkPCm"]],
+      ["erasmo", ["É Preciso Dar Um Jeito, Meu Amigo", "Erasmo Carlos", "1V1taPaEp2dntrUKCAnnw5"]],
+      ["brasil", ["Brasil", "Gal Costa", "6s75TI9JuZNcmKnydV75pd"]],
+      ["sulamericano", ["Sulamericano", "BaianaSystem y Manu Chao", "7fqjcGoNTioKvf4IUfJUBv"]]
+    ]);
+    const canciones = document.getElementById("canciones");
+    for (const [id, [titulo, artista]] of pistas) {
+      const etiqueta = document.createElement("label");
+      const radio = document.createElement("input");
+      Object.assign(radio, {type: "radio", name: "cancion", value: id, checked: id === opcion});
+      etiqueta.append(radio, ` ${titulo} — ${artista}`);
+      canciones.append(etiqueta);
+    }
+    let controlador, apiSpotify, generacion = 0;
+    function cargarAPI() {
+      if (!apiSpotify) apiSpotify = new Promise((resolver, rechazar) => {
+        window.onSpotifyIframeApiReady = resolver;
+        const script = document.createElement("script");
+        script.src = "https://open.spotify.com/embed/iframe-api/v1";
+        script.onerror = rechazar;
+        document.head.append(script);
+      });
+      return apiSpotify;
+    }
+    async function actualizarReproductor(continuar = false) {
+      const turno = ++generacion;
+      controlador?.destroy();
+      controlador = null;
+      const destino = document.getElementById("reproductor");
+      const enlace = panel.querySelector("a");
+      destino.replaceChildren();
+      enlace.hidden = true;
+      const seleccion = canciones.querySelector(":checked");
+      if (panel.hidden || !seleccion) return;
+      const [titulo, artista, pista] = pistas.get(seleccion.value);
+      enlace.textContent = `${titulo} — abrir en Spotify`;
+      enlace.href = "https://open.spotify.com/track/" + pista;
+      enlace.hidden = false;
+      // El iframe normal sigue disponible si el navegador bloquea la API.
+      const respaldo = document.createElement("iframe");
+      respaldo.title = `${titulo} — ${artista}`;
+      respaldo.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      try {
+        const api = await cargarAPI();
+        if (turno !== generacion) return;
+        const soporte = document.createElement("div");
+        destino.append(soporte);
+        const uri = "spotify:track:" + pista;
+        api.createController(soporte, {uri, width:"100%", height:152}, c => {
+          if (turno !== generacion) { c.destroy(); return; }
+          controlador = c;
+          if (continuar) c.addListener("ready", () => { if (turno === generacion) c.play(); });
+          let anterior;
+          c.addListener("playback_update", ({data}) => {
+            if (turno !== generacion || data.isBuffering || (data.playingURI && data.playingURI !== uri)) return;
+            const {position, duration, isPaused} = data;
+            if (!(duration > 0) || !Number.isFinite(position)) return;
+            // Algunos reproductores notifican el final con el cursor en cero.
+            const reinicio = isPaused && position === 0 && anterior?.duration === duration &&
+              anterior.position >= duration - 2000;
+            if (anterior && !anterior.isPaused && (position >= duration || reinicio)) {
+              const opciones = [...canciones.querySelectorAll("input")];
+              const siguiente = opciones[opciones.indexOf(seleccion) + 1];
+              if (siguiente) {
+                siguiente.checked = true;
+                actualizarReproductor(true);
+                return;
+              }
+            }
+            anterior = {position, duration, isPaused};
+          });
+        });
+      } catch {
+        if (turno !== generacion) return;
+        respaldo.src = "https://open.spotify.com/embed/track/" + pista;
+        destino.replaceChildren(respaldo);
+      }
+    }
+    canciones.addEventListener("change", () => actualizarReproductor());
+    musica.addEventListener("click", function () {
+      panel.hidden = !panel.hidden;
+      this.setAttribute("aria-expanded", String(!panel.hidden));
+      actualizarReproductor();
+    });
+  </script>
+</body>
+</html>
