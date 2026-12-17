@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ainda estamos aqui</title>
   <link rel="preload" href="fuentes/AmaticSC-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilos.css?v=2">
+  <link rel="stylesheet" href="estilos.css?v=3">
   <script>
     const tipografia = new URLSearchParams(location.search).get("texto");
     if (["alegreya", "source-serif"].includes(tipografia)) document.documentElement.dataset.texto = tipografia;
@@ -115,6 +115,24 @@
   </footer>
   <script>
     const musica = document.getElementById("musica");
+    // En pantallas táctiles, acercar las fotos al recorrer la zona central.
+    const zoomTactil = matchMedia("(hover: none) and (prefers-reduced-motion: no-preference)");
+    let observadorZoom;
+    function actualizarZoomTactil() {
+      observadorZoom?.disconnect();
+      const fotos = document.querySelectorAll(".mirada");
+      fotos.forEach(foto => foto.classList.remove("en-foco"));
+      if (!zoomTactil.matches || !("IntersectionObserver" in window)) return;
+      const margen = Math.round(window.innerHeight * .3);
+      observadorZoom = new IntersectionObserver(entradas => {
+        entradas.forEach(entrada => {
+          entrada.target.classList.toggle("en-foco", entrada.isIntersecting);
+        });
+      }, {rootMargin: `-${margen}px 0px -${margen}px 0px`, threshold: 0});
+      fotos.forEach(foto => observadorZoom.observe(foto));
+    }
+    zoomTactil.addEventListener("change", actualizarZoomTactil);
+    actualizarZoomTactil();
     const panel = document.getElementById("panel-musica");
     const opcion = new URLSearchParams(location.search).get("musica");
     const pistas = new Map([

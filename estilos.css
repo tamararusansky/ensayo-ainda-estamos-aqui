@@ -47,6 +47,10 @@ img { display: block; width: 100%; max-width: 100%; height: auto; object-fit: co
   .mirada img { transition: transform 3.5s ease-in-out; transform-origin: var(--foco); }
   .mirada:hover img { transform: scale(var(--zoom)); }
 }
+@media screen and (hover: none) and (prefers-reduced-motion: no-preference) {
+  .mirada img { transition: transform 3.5s ease-in-out; transform-origin: var(--foco); }
+  .mirada.en-foco img { transform: scale(var(--zoom)); }
+}
 .mirada { overflow: hidden; }
 #bolsonaro-nunca-mais { --foco: 55% 43%; --zoom: 1.32; }
 #artista { --foco: 58% 35%; --zoom: 1.22; }
