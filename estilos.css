@@ -86,13 +86,11 @@ html[data-texto] .datos-portada p { font-family: var(--fuente-narrativa), Georgi
 #musica { cursor: pointer; background: none; border: 0; color: inherit; font: inherit; text-shadow: inherit; text-align: left; padding: .2rem 0; }
 #musica::before { content: "▸ "; }
 #musica { font-family: var(--fuente-narrativa), Georgia, serif; font-size: 1.125rem; }
-#canciones { border: 0; padding: 0; margin: 0; font: 1.125rem/1.55 var(--fuente-narrativa), Georgia, serif; }
-#canciones label { display: block; width: fit-content; padding-block: .18rem; cursor: pointer; }
-#canciones legend { font-size: .9rem; }
 #musica[aria-expanded="true"]::before { content: "▾ "; }
 .entrada-musical { width: min(88%, 50.2rem); margin: 0 auto 1rem; }
 .musica { padding-top: 1rem; }
-.musica iframe { display: block; width: 100%; max-width: 30rem; height: 152px; border: 0; margin: .8rem 0; }
+.musica iframe { display: block; width: 100%; max-width: 40rem; height: 420px; border: 0; margin: .8rem 0; }
+.musica a { display: inline-block; }
 .musica a { color: inherit; }
 .musica .video-musical { aspect-ratio: 16/9; height: auto; min-height: 200px; }
 .serie { --separacion: clamp(4px, .8vw, 12px); padding-bottom: var(--separacion); }

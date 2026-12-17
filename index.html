@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ainda estamos aqui</title>
   <link rel="preload" href="fuentes/AmaticSC-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilos.css?v=3">
+  <link rel="stylesheet" href="estilos.css?v=4">
   <script>
     const tipografia = new URLSearchParams(location.search).get("texto");
     if (["alegreya", "source-serif"].includes(tipografia)) document.documentElement.dataset.texto = tipografia;
@@ -36,11 +36,10 @@
     </section>
     <section class="serie" id="ensayo" aria-label="Ensayo fotográfico">
       <div class="entrada-musical">
-        <button type="button" id="musica" aria-expanded="false" aria-controls="panel-musica">Elige una canción para el recorrido</button>
+        <button type="button" id="musica" aria-expanded="false" aria-controls="panel-musica">Música para el recorrido</button>
         <div class="musica" id="panel-musica" hidden>
-          <fieldset id="canciones"><legend>Canciones para el recorrido</legend></fieldset>
-          <div id="reproductor"></div>
-          <a hidden target="_blank" rel="noopener">Abrir en Spotify</a>
+          <iframe title="Playlist: Ainda estamos aqui" src="https://open.spotify.com/embed/playlist/5YXy5UtJknqNfTgQjs5oDv?utm_source=generator&amp;theme=0" width="100%" height="420" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          <a href="https://open.spotify.com/playlist/5YXy5UtJknqNfTgQjs5oDv" target="_blank" rel="noopener">Abrir la playlist en Spotify</a>
         </div>
       </div>
       <img id="banderas" src="imagenes/aea-035-1920.jpg" srcset="imagenes/aea-035-900.jpg 900w, imagenes/aea-035-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" loading="lazy" alt="Banderas rojas y blancas se cruzan sobre la multitud.">
@@ -134,117 +133,9 @@
     zoomTactil.addEventListener("change", actualizarZoomTactil);
     actualizarZoomTactil();
     const panel = document.getElementById("panel-musica");
-    const opcion = new URLSearchParams(location.search).get("musica");
-    const pistas = new Map([
-      ["vermelho", ["Vermelho", "Fafá de Belém", "55yau9dFnUBNyFX6OPbwnb"]],
-      ["erasmo", ["É Preciso Dar Um Jeito, Meu Amigo", "Erasmo Carlos", "1V1taPaEp2dntrUKCAnnw5"]],
-      ["brasil", ["Brasil", "Gal Costa", "6s75TI9JuZNcmKnydV75pd"]],
-      ["sulamericano", ["Sulamericano", "BaianaSystem y Manu Chao", "7fqjcGoNTioKvf4IUfJUBv"]]
-    ]);
-    const canciones = document.getElementById("canciones");
-    for (const [id, [titulo, artista]] of pistas) {
-      const etiqueta = document.createElement("label");
-      const radio = document.createElement("input");
-      Object.assign(radio, {type: "radio", name: "cancion", value: id, checked: id === opcion});
-      etiqueta.append(radio, ` ${titulo} — ${artista}`);
-      canciones.append(etiqueta);
-    }
-    let controlador, apiSpotify, generacion = 0, uriActual, anterior, temporizadorPlay;
-    function cancelarPlayPendiente() {
-      clearTimeout(temporizadorPlay);
-      temporizadorPlay = undefined;
-    }
-    function reproducirAlCargar(intentos = 0) {
-      cancelarPlayPendiente();
-      if (!controlador) return;
-      controlador.play();
-      if (intentos < 2) temporizadorPlay = setTimeout(() => reproducirAlCargar(intentos + 1), 500);
-    }
-    function cargarAPI() {
-      if (!apiSpotify) apiSpotify = new Promise((resolver, rechazar) => {
-        window.onSpotifyIframeApiReady = resolver;
-        const script = document.createElement("script");
-        script.src = "https://open.spotify.com/embed/iframe-api/v1";
-        script.onerror = rechazar;
-        document.head.append(script);
-      });
-      return apiSpotify;
-    }
-    async function actualizarReproductor(continuar = false) {
-      const turno = ++generacion;
-      const seleccion = canciones.querySelector(":checked");
-      anterior = undefined;
-      cancelarPlayPendiente();
-      if (controlador && !panel.hidden && seleccion) {
-        const [titulo, artista, pista] = pistas.get(seleccion.value);
-        const enlace = panel.querySelector("a");
-        enlace.textContent = `${titulo} — abrir en Spotify`;
-        enlace.href = "https://open.spotify.com/track/" + pista;
-        enlace.hidden = false;
-        uriActual = "spotify:track:" + pista;
-        // Conservar el iframe que el visitante ya autorizó a reproducir.
-        controlador.loadUri(uriActual);
-        if (continuar) temporizadorPlay = setTimeout(() => reproducirAlCargar(), 250);
-        return;
-      }
-      controlador?.destroy();
-      controlador = null;
-      const destino = document.getElementById("reproductor");
-      const enlace = panel.querySelector("a");
-      destino.replaceChildren();
-      enlace.hidden = true;
-      if (panel.hidden || !seleccion) return;
-      const [titulo, artista, pista] = pistas.get(seleccion.value);
-      enlace.textContent = `${titulo} — abrir en Spotify`;
-      enlace.href = "https://open.spotify.com/track/" + pista;
-      enlace.hidden = false;
-      // El iframe normal sigue disponible si el navegador bloquea la API.
-      const respaldo = document.createElement("iframe");
-      respaldo.title = `${titulo} — ${artista}`;
-      respaldo.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
-      try {
-        const api = await cargarAPI();
-        if (turno !== generacion) return;
-        const soporte = document.createElement("div");
-        destino.append(soporte);
-        const uri = "spotify:track:" + pista;
-        uriActual = uri;
-        api.createController(soporte, {uri, width:"100%", height:152}, c => {
-          if (turno !== generacion) { c.destroy(); return; }
-          controlador = c;
-          if (continuar) c.addListener("ready", () => { if (turno === generacion) c.play(); });
-          c.addListener("playback_update", ({data}) => {
-            if (c !== controlador || panel.hidden || data.isBuffering ||
-                (data.playingURI && data.playingURI !== uriActual)) return;
-            if (data.playingURI === uriActual && !data.isPaused) cancelarPlayPendiente();
-            const {position, duration, isPaused} = data;
-            if (!(duration > 0) || !Number.isFinite(position)) return;
-            // Algunos reproductores notifican el final con el cursor en cero.
-            const reinicio = isPaused && position === 0 && anterior?.duration === duration &&
-              anterior.position >= duration - 2000;
-            if (anterior && !anterior.isPaused && (position >= duration || reinicio)) {
-              const opciones = [...canciones.querySelectorAll("input")];
-              const siguiente = opciones[opciones.indexOf(canciones.querySelector(":checked")) + 1];
-              if (siguiente) {
-                siguiente.checked = true;
-                actualizarReproductor(true);
-                return;
-              }
-            }
-            anterior = {position, duration, isPaused};
-          });
-        });
-      } catch {
-        if (turno !== generacion) return;
-        respaldo.src = "https://open.spotify.com/embed/track/" + pista;
-        destino.replaceChildren(respaldo);
-      }
-    }
-    canciones.addEventListener("change", () => actualizarReproductor());
     musica.addEventListener("click", function () {
       panel.hidden = !panel.hidden;
       this.setAttribute("aria-expanded", String(!panel.hidden));
-      actualizarReproductor();
     });
   </script>
 </body>
