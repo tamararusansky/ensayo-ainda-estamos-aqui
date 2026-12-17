@@ -149,7 +149,17 @@
       etiqueta.append(radio, ` ${titulo} — ${artista}`);
       canciones.append(etiqueta);
     }
-    let controlador, apiSpotify, generacion = 0;
+    let controlador, apiSpotify, generacion = 0, uriActual, anterior, temporizadorPlay;
+    function cancelarPlayPendiente() {
+      clearTimeout(temporizadorPlay);
+      temporizadorPlay = undefined;
+    }
+    function reproducirAlCargar(intentos = 0) {
+      cancelarPlayPendiente();
+      if (!controlador) return;
+      controlador.play();
+      if (intentos < 2) temporizadorPlay = setTimeout(() => reproducirAlCargar(intentos + 1), 500);
+    }
     function cargarAPI() {
       if (!apiSpotify) apiSpotify = new Promise((resolver, rechazar) => {
         window.onSpotifyIframeApiReady = resolver;
@@ -162,13 +172,27 @@
     }
     async function actualizarReproductor(continuar = false) {
       const turno = ++generacion;
+      const seleccion = canciones.querySelector(":checked");
+      anterior = undefined;
+      cancelarPlayPendiente();
+      if (controlador && !panel.hidden && seleccion) {
+        const [titulo, artista, pista] = pistas.get(seleccion.value);
+        const enlace = panel.querySelector("a");
+        enlace.textContent = `${titulo} — abrir en Spotify`;
+        enlace.href = "https://open.spotify.com/track/" + pista;
+        enlace.hidden = false;
+        uriActual = "spotify:track:" + pista;
+        // Conservar el iframe que el visitante ya autorizó a reproducir.
+        controlador.loadUri(uriActual);
+        if (continuar) temporizadorPlay = setTimeout(() => reproducirAlCargar(), 250);
+        return;
+      }
       controlador?.destroy();
       controlador = null;
       const destino = document.getElementById("reproductor");
       const enlace = panel.querySelector("a");
       destino.replaceChildren();
       enlace.hidden = true;
-      const seleccion = canciones.querySelector(":checked");
       if (panel.hidden || !seleccion) return;
       const [titulo, artista, pista] = pistas.get(seleccion.value);
       enlace.textContent = `${titulo} — abrir en Spotify`;
@@ -184,13 +208,15 @@
         const soporte = document.createElement("div");
         destino.append(soporte);
         const uri = "spotify:track:" + pista;
+        uriActual = uri;
         api.createController(soporte, {uri, width:"100%", height:152}, c => {
           if (turno !== generacion) { c.destroy(); return; }
           controlador = c;
           if (continuar) c.addListener("ready", () => { if (turno === generacion) c.play(); });
-          let anterior;
           c.addListener("playback_update", ({data}) => {
-            if (turno !== generacion || data.isBuffering || (data.playingURI && data.playingURI !== uri)) return;
+            if (c !== controlador || panel.hidden || data.isBuffering ||
+                (data.playingURI && data.playingURI !== uriActual)) return;
+            if (data.playingURI === uriActual && !data.isPaused) cancelarPlayPendiente();
             const {position, duration, isPaused} = data;
             if (!(duration > 0) || !Number.isFinite(position)) return;
             // Algunos reproductores notifican el final con el cursor en cero.
@@ -198,7 +224,7 @@
               anterior.position >= duration - 2000;
             if (anterior && !anterior.isPaused && (position >= duration || reinicio)) {
               const opciones = [...canciones.querySelectorAll("input")];
-              const siguiente = opciones[opciones.indexOf(seleccion) + 1];
+              const siguiente = opciones[opciones.indexOf(canciones.querySelector(":checked")) + 1];
               if (siguiente) {
                 siguiente.checked = true;
                 actualizarReproductor(true);
