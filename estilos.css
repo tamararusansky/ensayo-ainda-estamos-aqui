@@ -89,7 +89,7 @@ html[data-texto] .datos-portada p { font-family: var(--fuente-narrativa), Georgi
 #musica[aria-expanded="true"]::before { content: "▾ "; }
 .entrada-musical { width: min(88%, 50.2rem); margin: 0 auto 1rem; }
 .musica { padding-top: 1rem; }
-.musica iframe { display: block; width: 100%; max-width: 40rem; height: 420px; border: 0; margin: .8rem 0; }
+.musica iframe { display: block; width: 100%; max-width: 40rem; height: 480px; border: 0; margin: .8rem 0; }
 .musica a { display: inline-block; }
 .musica a { color: inherit; }
 .musica .video-musical { aspect-ratio: 16/9; height: auto; min-height: 200px; }
