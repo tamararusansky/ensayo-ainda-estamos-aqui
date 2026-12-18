@@ -83,10 +83,9 @@ html[data-texto] .datos-portada p { font-family: var(--fuente-narrativa), Georgi
   .autora > div { max-width: 52rem; }
 }
 .credito-final small { display: block; font: 400 .875rem/1.5 var(--fuente-narrativa, Alegreya), Georgia, serif; }
-#musica { cursor: pointer; background: none; border: 0; color: inherit; font: inherit; text-shadow: inherit; text-align: left; padding: .2rem 0; }
-#musica::before { content: "▸ "; }
-#musica { font-family: var(--fuente-narrativa), Georgia, serif; font-size: 1.125rem; }
-#musica[aria-expanded="true"]::before { content: "▾ "; }
+#musica { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; background: none; border: 0; color: inherit; font: inherit; text-shadow: inherit; text-align: left; padding: .3rem 0; }
+#musica { font-family: var(--fuente-narrativa), Georgia, serif; font-size: 1.125rem; line-height: 1.3; }
+#musica .icono-play { flex: none; width: 1.9rem; height: 1.9rem; }
 .entrada-musical { width: min(88%, 50.2rem); margin: 0 auto 1rem; }
 .musica { padding-top: 1rem; }
 .musica iframe { display: block; width: 100%; max-width: 40rem; height: 480px; border: 0; margin: .8rem 0; }

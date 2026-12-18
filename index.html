@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ainda estamos aqui</title>
   <link rel="preload" href="fuentes/AmaticSC-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilos.css?v=5">
+  <link rel="stylesheet" href="estilos.css?v=6">
   <script>
     const tipografia = new URLSearchParams(location.search).get("texto");
     if (["alegreya", "source-serif"].includes(tipografia)) document.documentElement.dataset.texto = tipografia;
@@ -36,7 +36,13 @@
     </section>
     <section class="serie" id="ensayo" aria-label="Ensayo fotográfico">
       <div class="entrada-musical">
-        <button type="button" id="musica" aria-expanded="false" aria-controls="panel-musica">Música para el recorrido</button>
+        <button type="button" id="musica" aria-expanded="false" aria-controls="panel-musica">
+          <svg class="icono-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 8.2 16.2 12 10 15.8Z" fill="currentColor"/>
+          </svg>
+          <span>Música para el recorrido</span>
+        </button>
         <div class="musica" id="panel-musica" hidden>
           <iframe title="Playlist: Ainda estamos aqui" src="https://open.spotify.com/embed/playlist/5YXy5UtJknqNfTgQjs5oDv?utm_source=generator&amp;theme=0" width="100%" height="480" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
           <a href="https://open.spotify.com/playlist/5YXy5UtJknqNfTgQjs5oDv" target="_blank" rel="noopener">Abrir la playlist en Spotify</a>
