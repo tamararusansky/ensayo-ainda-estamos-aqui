@@ -87,8 +87,10 @@ html[data-texto] .datos-portada p { font-family: var(--fuente-narrativa), Georgi
 .contacto h2 { margin: 0; font: 700 clamp(2.5rem, 5vw, 4rem)/1.1 Amatic, sans-serif; }
 .datos-contacto { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem 2rem; }
 .datos-contacto p { margin: 0; }
-.datos-contacto a { color: inherit; text-underline-offset: .2em; }
-.datos-contacto a:hover, .datos-contacto a:focus-visible { text-decoration-thickness: 2px; }
+.datos-contacto a { display: inline-flex; align-items: center; gap: .5rem; color: inherit; text-decoration: none; }
+.datos-contacto a span { text-decoration: underline; text-underline-offset: .2em; }
+.datos-contacto a:hover span, .datos-contacto a:focus-visible span { text-decoration-thickness: 2px; }
+.datos-contacto .icono-contacto { flex: none; width: 1.5rem; height: 1.5rem; }
 #musica { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; background: none; border: 0; color: inherit; font: inherit; text-shadow: inherit; text-align: left; padding: .3rem 0; }
 #musica { font-family: var(--fuente-narrativa), Georgia, serif; font-size: 1.125rem; line-height: 1.3; }
 #musica .icono-play { flex: none; width: 2.5rem; height: 2.5rem; }
