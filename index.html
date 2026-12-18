@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ainda estamos aqui</title>
   <link rel="preload" href="fuentes/AmaticSC-Bold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="estilos.css?v=7">
+  <link rel="stylesheet" href="estilos.css?v=8">
   <script>
     const tipografia = new URLSearchParams(location.search).get("texto");
     if (["alegreya", "source-serif"].includes(tipografia)) document.documentElement.dataset.texto = tipografia;
@@ -18,6 +18,7 @@
       <a href="#introduccion">Contexto</a>
       <a href="#ensayo">Ensayo fotográfico</a>
       <a href="#autora">Nota de autora</a>
+      <a href="#contacto">Contacto</a>
     </nav>
   </header>
   <main>
@@ -118,6 +119,13 @@
     </div>
     <p class="credito-final"><small>Este ensayo fotográfico fue realizado como trabajo final de la Diplomatura en Inteligencia Artificial y Prácticas Creativas de Revista Anfibia y la Universidad Nacional de San Martín (UNSAM), 2026. El proceso de curaduría fotográfica, redacción de textos y desarrollo de la página web contó con la asistencia de herramientas de inteligencia artificial. Las decisiones editoriales y creativas fueron tomadas por la autora.</small></p>
   </footer>
+  <section class="contacto" id="contacto" aria-labelledby="titulo-contacto">
+    <h2 id="titulo-contacto">Contacto</h2>
+    <div class="datos-contacto">
+      <p><a href="mailto:tamara.rusansky@gmail.com">tamara.rusansky@gmail.com</a></p>
+      <p><a href="https://www.instagram.com/tamararusans/" target="_blank" rel="noopener">@tamararusans</a></p>
+    </div>
+  </section>
   <script>
     const musica = document.getElementById("musica");
     // En pantallas táctiles, acercar las fotos al recorrer la zona central.
